@@ -1,0 +1,74 @@
+---
+# -----------------------------------------------------------------------------
+# Привязка 1: cluster-security-admin-binding
+# Связывает группу security-admins с ролью cluster-security-admin
+# -----------------------------------------------------------------------------
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: cluster-security-admin-binding
+  labels:
+    app.kubernetes.io/name: propdevelopment-rbac
+    app.kubernetes.io/component: security
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cluster-security-admin
+subjects:
+  - kind: Group
+    name: security-admins
+    apiGroup: rbac.authorization.k8s.io
+  - kind: User
+    name: security-admin-user
+    apiGroup: rbac.authorization.k8s.io
+
+---
+# -----------------------------------------------------------------------------
+# Привязка 2: cluster-operator-binding
+# Связывает группу operators с ролью cluster-operator
+# -----------------------------------------------------------------------------
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: cluster-operator-binding
+  labels:
+    app.kubernetes.io/name: propdevelopment-rbac
+    app.kubernetes.io/component: operations
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cluster-operator
+subjects:
+  - kind: Group
+    name: operators
+    apiGroup: rbac.authorization.k8s.io
+  - kind: User
+    name: devops-user
+    apiGroup: rbac.authorization.k8s.io
+
+---
+# -----------------------------------------------------------------------------
+# Привязка 3: cluster-viewer-binding
+# Связывает группу viewers с ролью cluster-viewer
+# -----------------------------------------------------------------------------
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: cluster-viewer-binding
+  labels:
+    app.kubernetes.io/name: propdevelopment-rbac
+    app.kubernetes.io/component: readonly
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cluster-viewer
+subjects:
+  - kind: Group
+    name: viewers
+    apiGroup: rbac.authorization.k8s.io
+  - kind: User
+    name: developer-user
+    apiGroup: rbac.authorization.k8s.io
+
+---
+

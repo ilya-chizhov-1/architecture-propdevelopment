@@ -1,0 +1,166 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36" version="29.3.3">
+  <diagram name="Диаграмма контейнеров: Умный дом" id="smart-home-containers">
+    <mxGraphModel dx="2057" dy="1382" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="owner" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#0066CC;strokeColor=#004C99;aspect=fixed" value="" vertex="1">
+          <mxGeometry height="80" width="80" x="760" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="owner_label" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=1;fontColor=#0066CC" value="Собственник&#xa;[Персона]" vertex="1">
+          <mxGeometry height="40" width="130" x="735" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="firewall" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CC0000;strokeColor=#990000;fontColor=#FFFFFF;fontSize=10" value="Firewall" vertex="1">
+          <mxGeometry height="30" width="50" x="775" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="zhku_boundary" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#0096D6;strokeWidth=2;dashed=1" value="" vertex="1">
+          <mxGeometry height="600" width="1100" x="40" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="mobile_app" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0096D6;strokeColor=#0077AA;fontColor=#FFFFFF;fontSize=10;align=center;verticalAlign=top;spacingTop=5" value="Витрина сервисов&#xa;для собственников&#xa;[Container: Mobile iOS, Android]&#xa;&#xa;Мобильное приложение для&#xa;собственников. Управление&#xa;услугами ЖКУ, платежами,&#xa;ремонтом и устройствами&#xa;умного дома" vertex="1">
+          <mxGeometry height="150" width="200" x="700" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="auth_service" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0096D6;strokeColor=#0077AA;fontColor=#FFFFFF;fontSize=10;align=center;verticalAlign=top;spacingTop=5" value="auth-service-1&#xa;[Container: Keycloak]&#xa;&#xa;Сервис аутентификации&#xa;покупателей" vertex="1">
+          <mxGeometry height="100" width="180" x="460" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="tenant_core" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0096D6;strokeColor=#0077AA;fontColor=#FFFFFF;fontSize=10;align=center;verticalAlign=top;spacingTop=5" value="tenant-core-app&#xa;[Container: Kotlin, SpringBoot]&#xa;&#xa;Приложение для предоставления&#xa;услуг собственникам. Интегрируется&#xa;с сервисом умного дома" vertex="1">
+          <mxGeometry height="120" width="200" x="100" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="crm_tenant" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0096D6;strokeColor=#0077AA;fontColor=#FFFFFF;fontSize=10;align=center;verticalAlign=top;spacingTop=5" value="CRM&#xa;[Container: Kotlin, SpringBoot]&#xa;&#xa;Система управления данными&#xa;собственников. Управляет правами&#xa;доступа к устройствам умного дома" vertex="1">
+          <mxGeometry height="120" width="200" x="360" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="smart_home_service" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF9933;strokeColor=#CC6600;fontColor=#FFFFFF;fontSize=10;align=center;verticalAlign=top;spacingTop=5;fontStyle=1" value="smart-home-&#xa;integration-service&#xa;[Container: Kotlin, SpringBoot]&#xa;&#xa;НОВЫЙ СЕРВИС&#xa;Интеграция с платформой&#xa;Умный дом. Управление&#xa;синхронизацией данных,&#xa;правами доступа и&#xa;устройствами" vertex="1">
+          <mxGeometry height="160" width="200" x="620" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="tenant_core_db" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#0096D6;strokeColor=#0077AA;fontColor=#FFFFFF;fontSize=10;align=center;verticalAlign=top;spacingTop=5" value="tenant-core-db&#xa;[Container: PostgreSQL]&#xa;&#xa;База данных услуг&#xa;ЖКХ по собственникам" vertex="1">
+          <mxGeometry height="100" width="160" x="100" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="crm_tenant_db" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#0096D6;strokeColor=#0077AA;fontColor=#FFFFFF;fontSize=10;align=center;verticalAlign=top;spacingTop=5" value="crm-tenant-db&#xa;[Container: PostgreSQL]&#xa;&#xa;База данных CRM&#xa;по собственникам. Хранит&#xa;права доступа к устройствам" vertex="1">
+          <mxGeometry height="120" width="160" x="380" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="auth_db" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#0096D6;strokeColor=#0077AA;fontColor=#FFFFFF;fontSize=10;align=center;verticalAlign=top;spacingTop=5" value="auth-db-1&#xa;[Container: PostgreSQL]&#xa;&#xa;База данных&#xa;аутентификации" vertex="1">
+          <mxGeometry height="100" width="140" x="480" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="zhkh_providers" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#666666;strokeColor=#444444;fontColor=#FFFFFF;fontSize=10;align=center;verticalAlign=middle" value="Поставщики&#xa;ресурсов ЖКХ&#xa;[Внешняя система]" vertex="1">
+          <mxGeometry height="80" width="140" x="1200" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="payment_system" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#666666;strokeColor=#444444;fontColor=#FFFFFF;fontSize=10;align=center;verticalAlign=middle" value="Платёжная&#xa;система&#xa;[Внешняя система]" vertex="1">
+          <mxGeometry height="80" width="140" x="1200" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="partner_platform" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#666666;strokeColor=#FF9933;strokeWidth=3;fontColor=#FFFFFF;fontSize=10;align=center;verticalAlign=top;spacingTop=5" value="Платформа&#xa;Умный дом&#xa;[Внешняя система]&#xa;&#xa;НОВАЯ ИНТЕГРАЦИЯ&#xa;Интеллектуальный домофон&#xa;и шлагбаум. Распознавание&#xa;лиц и номеров автомобилей" vertex="1">
+          <mxGeometry height="160" width="180" x="1200" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_owner_fw" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#666666" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="800" y="160" as="sourcePoint" />
+            <mxPoint x="800" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_fw_mobile" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#666666" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="800" y="250" as="sourcePoint" />
+            <mxPoint x="800" y="320" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_mobile_auth" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#666666;fontSize=9;align=center" value="REST (otp)">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="700" y="370" as="sourcePoint" />
+            <mxPoint x="640" y="370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_mobile_tenant" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#666666;fontSize=9;align=center" value="Запрашивает услуги&#xa;[REST]">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="400" y="450" />
+              <mxPoint x="200" y="450" />
+            </Array>
+            <mxPoint x="700" y="450" as="sourcePoint" />
+            <mxPoint x="200" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_mobile_smart" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#CC6600;fontSize=9;align=center" value="Управляет устройствами&#xa;умного дома&#xa;[REST, WebSocket]">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="770" y="470" as="sourcePoint" />
+            <mxPoint x="720" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_tenant_db" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#666666;fontSize=9;align=center" value="JDBC">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="180" y="640" as="sourcePoint" />
+            <mxPoint x="180" y="700" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_tenant_crm" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#666666;fontSize=9;align=center" value="Получает данные&#xa;собственников [REST]">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="300" y="580" as="sourcePoint" />
+            <mxPoint x="360" y="580" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_tenant_smart" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#CC6600;fontSize=9;align=center" value="Запрашивает управление&#xa;устройствами [REST]">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="300" y="600" as="sourcePoint" />
+            <mxPoint x="620" y="600" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_crm_db" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#666666;fontSize=9;align=center" value="JDBC">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="460" y="640" as="sourcePoint" />
+            <mxPoint x="460" y="700" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_crm_smart" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#CC6600;fontSize=9;align=center" value="Управляет правами&#xa;доступа [REST]">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="560" y="560" as="sourcePoint" />
+            <mxPoint x="620" y="560" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_auth_db" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#666666;fontSize=9;align=center" value="JDBC">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="550" y="420" as="sourcePoint" />
+            <mxPoint x="550" y="440" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_smart_partner" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#CC6600;fontSize=9;align=center" value="Управляет устройствами,&#xa;передает права доступа&#xa;[REST API]">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="820" y="600" as="sourcePoint" />
+            <mxPoint x="1200" y="600" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_partner_smart" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#CC6600;fontSize=9;align=center;dashed=1" value="События и уведомления&#xa;[Webhook]">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1200" y="640" as="sourcePoint" />
+            <mxPoint x="820" y="640" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_tenant_zhkh" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#666666;fontSize=9;align=center" value="Получение данных&#xa;[REST]">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="1100" y="540" />
+              <mxPoint x="1100" y="360" />
+            </Array>
+            <mxPoint x="300" y="540" as="sourcePoint" />
+            <mxPoint x="1200" y="360" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_mobile_payment" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#666666;fontSize=9;align=center" value="REST">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="1050" y="400" />
+              <mxPoint x="1050" y="460" />
+            </Array>
+            <mxPoint x="900" y="400" as="sourcePoint" />
+            <mxPoint x="1200" y="460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="functions_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=1;fontColor=#333333" value="Новые бизнес-функции:" vertex="1">
+          <mxGeometry height="20" width="200" x="40" y="980" as="geometry" />
+        </mxCell>
+        <mxCell id="function1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;fontColor=#333333" value="• Интеллектуальный домофон: распознавание лиц по биометрии, автоматическое открытие двери для авторизованных пользователей" vertex="1">
+          <mxGeometry height="20" width="700" x="40" y="1005" as="geometry" />
+        </mxCell>
+        <mxCell id="function2" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;fontColor=#333333" value="• Интеллектуальный шлагбаум: распознавание номеров автомобилей, автоматическое открытие для авторизованных автомобилей" vertex="1">
+          <mxGeometry height="20" width="700" x="40" y="1030" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
